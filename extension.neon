@@ -1,0 +1,56 @@
+services:
+    # Controllers
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerMustExtendBaseControllerRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerClassHasRouteAttributeRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerPublicMethodHasRouteAttributeRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerMethodReturnTypeRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerMethodParameterRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerNoEloquentCallRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerConstructorOnlyServicesRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerPhpDocOnlyThrowsRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Controllers\ControllerClassNameSuffixRule, tags: [phpstan.rules.rule] }
+    # Services
+    - { class: Sergiumhi\Rules\Rules\Services\ServiceMustBeReadonlyRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Services\ServiceMustExtendBaseServiceRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Services\ServiceNoEloquentDirectStaticCallRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Services\ServiceThrowsOnlyApiExceptionRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Services\ServiceNoControllerDependencyRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Services\ServicePhpDocOnlyThrowsRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Services\ServiceClassNameSuffixRule, tags: [phpstan.rules.rule] }
+    # Models
+    - { class: Sergiumhi\Rules\Rules\Models\ModelDeclaresKeyMetadataRule, tags: [phpstan.rules.rule] }
+#    - { class: Sergiumhi\Rules\Rules\Models\ModelHasMixinBuilderDocRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Models\ModelHidesIntegerPkRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Models\ModelScopeHasAttributeRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Models\HasPublicIdRequiresPrefixRule, tags: [phpstan.rules.rule] }
+    # Data
+    - { class: Sergiumhi\Rules\Rules\Data\RequestDataMustExtendBaseDataRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Data\ResponseDataMustExtendBaseDataRule, tags: [phpstan.rules.rule] }
+    # Enum
+    - { class: Sergiumhi\Rules\Rules\Enum\EnumClassNameSuffixRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Enum\StringEnumCasesAlphabeticalRule, tags: [phpstan.rules.rule] }
+    # Jobs
+    - { class: Sergiumhi\Rules\Rules\Jobs\JobMustImplementShouldQueueRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Jobs\JobDeclaresRetryConfigRule, tags: [phpstan.rules.rule] }
+    # Mail
+    - { class: Sergiumhi\Rules\Rules\Mail\MailableMustExtendBaseMailableRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\Mail\MailableDeclaresRequiredMethodsRule, tags: [phpstan.rules.rule] }
+    # Structure
+    - { class: Sergiumhi\Rules\Rules\Structure\NoRepositoriesRule, tags: [phpstan.rules.rule] }
+    # General
+    - { class: Sergiumhi\Rules\Rules\General\ClosureShouldBeStaticRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\General\NoDebugFunctionCallRule, tags: [phpstan.rules.rule] }
+    - { class: Sergiumhi\Rules\Rules\General\NoExitOrDieRule, tags: [phpstan.rules.rule] }
+    # Method length (same rule, registered per layer with its own limit)
+    -
+        class: Sergiumhi\Rules\Rules\General\MethodLineLimitRule
+        tags: [phpstan.rules.rule]
+        arguments:
+            namespacePrefix: 'App\Http\Controllers'
+            maxLines: 30
+    -
+        class: Sergiumhi\Rules\Rules\General\MethodLineLimitRule
+        tags: [phpstan.rules.rule]
+        arguments:
+            namespacePrefix: 'App\Services'
+            maxLines: 60

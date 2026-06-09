@@ -1,0 +1,27 @@
+includes:
+    # The package's rules (extension.neon) auto-load via phpstan/extension-installer.
+    # If you do NOT use the installer, uncomment the next line to register them manually:
+    # - vendor/sergiumhi/rules/extension.neon
+    - vendor/larastan/larastan/extension.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    level: 6
+    phpVersion: 80500
+
+    paths:
+        - app
+        - config
+        - routes
+        - database
+
+    excludePaths:
+        - vendor
+
+    ignoreErrors:
+        - identifier: staticMethod.dynamicCall # Laravel facades / dynamic static calls are hard to analyze statically.
+
+    noModelMake: true
+    noUnnecessaryCollectionCall: true
+    checkModelProperties: true
+    parseModelCastsMethod: true
